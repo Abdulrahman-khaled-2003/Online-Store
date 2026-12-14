@@ -3,8 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Core\Auth;
-use App\Core\Csrf;
-use App\Core\Exceptions\RecordNotFoundException;
 use App\Core\Session;
 use App\Http\Validation\ProductValidation;
 use App\Models\Category;
@@ -99,7 +97,8 @@ class ProductController extends Controller
     }
 
     public function destroy(array $attributes)
-    {   
+    {
+        Auth::require();
         Product::destroy($attributes['id']);
         Session::flash("Success-Message", "Product Deleted Successfully");
         redirect("/products");

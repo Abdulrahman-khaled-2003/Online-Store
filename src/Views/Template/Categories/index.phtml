@@ -2,7 +2,6 @@
 <html lang="en">
 <?php
 
-use App\Core\Csrf;
 use App\Core\Session;
 
 require base_path("Views/Partials/head.phtml");
@@ -15,8 +14,8 @@ require base_path("Views/Partials/head.phtml");
 
       <div class="max-w-7xl mx-auto px-4">
         <?php if (Session::has("Success-Message")) : ?>
-          <h2 class="text-center text-green-600 text-5xl font-extrabold 
-       tracking-wide drop-shadow-lg bg-green-100 border border-green-400 
+          <h2 class="text-center text-green-600 text-5xl font-extrabold
+       tracking-wide drop-shadow-lg bg-green-100 border border-green-400
        rounded-xl px-8 py-6 mb-12">
             <?= htmlspecialchars(Session::get("Success-Message")) ?? "" ?>
           </h2>

@@ -2,8 +2,6 @@
 <html lang="en">
 <?php
 
-use App\Core\Csrf;
-
 require base_path("Views/Partials/head.phtml");
 ?>
 
@@ -60,7 +58,7 @@ require base_path("Views/Partials/head.phtml");
 
                         <label for="color-<?= $bg ?>"
                             title="<?= ucfirst($color->colorName) ?>"
-                            class="w-8 h-8 rounded-full bg-<?= $bgNum ?> border-2 border-gray-300 cursor-pointer 
+                            class="w-8 h-8 rounded-full bg-<?= $bgNum ?> border-2 border-gray-300 cursor-pointer
         peer-checked/<?= $bg ?>:ring-2 peer-checked/<?= $bg ?>:ring-indigo-500">
                         </label>
                     <?php endforeach; ?>
@@ -96,10 +94,10 @@ require base_path("Views/Partials/head.phtml");
 
             <!-- Upload new image -->
             <input type="file" name="image"
-                class="mt-2 w-full text-sm text-gray-700 
-               file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 
-               file:text-sm file:font-semibold 
-               file:bg-indigo-50 file:text-indigo-700 
+                class="mt-2 w-full text-sm text-gray-700
+               file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0
+               file:text-sm file:font-semibold
+               file:bg-indigo-50 file:text-indigo-700
                hover:file:bg-indigo-100 cursor-pointer" />
             <p class="text-red-500 text-md"></p>
         </div>

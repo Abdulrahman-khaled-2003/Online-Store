@@ -2,8 +2,6 @@
 <html lang="en">
 <?php
 
-use App\Core\Csrf;
-
 require base_path("Views/Partials/head.phtml"); ?>
 
 <body class="bg-gray-100">
@@ -49,7 +47,7 @@ require base_path("Views/Partials/head.phtml"); ?>
                         <input type="checkbox" name="colors[]" value="<?= $bg ?>" id="color-<?= $bg ?>" class="hidden peer/<?= $bg ?>">
                         <label for="color-<?= $bg ?>"
                             title="<?= ucfirst($color->colorName) ?>"
-                            class="w-8 h-8 rounded-full bg-<?= $bgNum ?> border-2 border-gray-300 cursor-pointer 
+                            class="w-8 h-8 rounded-full bg-<?= $bgNum ?> border-2 border-gray-300 cursor-pointer
                            peer-checked/<?= $bg ?>:ring-2 peer-checked/<?= $bg ?>:ring-indigo-500">
                         </label>
                     <?php endforeach; ?>

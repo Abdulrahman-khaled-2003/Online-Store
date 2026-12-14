@@ -20,7 +20,7 @@ $uri = parse_url($_SERVER['REQUEST_URI'])["path"];
 $method = $_POST["_method"] ?? $_SERVER["REQUEST_METHOD"];
 
 if (! in_array($method, ['GET', 'OPTIONS', 'HEAD'])) {
-    verifyUserToken($_POST['user_token'] ?? null);
+    verifyUserToken($_POST['_token'] ?? null);
 }
 
 $router = new Router();

@@ -201,9 +201,9 @@ function destorySessionForLoginUser()
     redirect('/login');
 }
 
-function destoryUserTokenForLoginUser()
+function destroyCsrfTokenForLoginUser()
 {
-    Session::unset("user_token");
+    Session::unset("csrf_token");
 }
 
 function migrationsNotEmpty(?array $migrations)
@@ -216,13 +216,13 @@ function migrationsNotEmpty(?array $migrations)
 
 function csrf_token()
 {
-    return (new Csrf)->token();
+    return Csrf::token();
 }
 
 function csrf()
 {
     $token = htmlspecialchars(csrf_token());
-    return '<input type="hidden" name="user_token" value="' . $token . '">';
+    return '<input type="hidden" name="_token" value="' . $token . '">';
 }
 
 function migrationFileExists(string $migrationName, string $migrationPath = "src/Database/Migrations"): bool

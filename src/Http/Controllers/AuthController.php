@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Core\Auth;
-use App\Core\Csrf;
 use App\Core\Hash;
 use App\Core\Session;
 use App\Http\Validation\LoginValidation;
@@ -62,6 +61,8 @@ class AuthController extends Controller
                 "error" => $validate->errors
             ]);
         }
+        session_regenerate_id(true);
+        Session::unset('csrf_token');
         redirect('/');
     }
 
@@ -69,7 +70,7 @@ class AuthController extends Controller
 
     public function logout(array $attributes)
     {
-        destoryUserTokenForLoginUser();
+        destroyCsrfTokenForLoginUser();
         destorySessionForLoginUser();
     }
 
