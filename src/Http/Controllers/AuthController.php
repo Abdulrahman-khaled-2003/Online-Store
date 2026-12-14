@@ -61,13 +61,16 @@ class AuthController extends Controller
                 "error" => $validate->errors
             ]);
         }
+        session_regenerate_id(true);
+        Session::unset('csrf_token');
         redirect('/');
     }
 
     // Logout
 
-    public function logout()
+    public function logout(array $attributes)
     {
+        destroyCsrfTokenForLoginUser();
         destorySessionForLoginUser();
     }
 
